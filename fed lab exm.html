@@ -1,0 +1,113 @@
+// ✅ App.js
+import React, { useState } from "react";
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  Link,
+  useNavigate,
+} from "react-router-dom";
+
+// ================= StudentForm Component =================
+function StudentForm() {
+  const [formData, setFormData] = useState({
+    name: "",
+    age: "",
+    className: "",
+  });
+
+  const navigate = useNavigate();
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    alert(
+      `✅ Submitted:\nName: ${formData.name}\nAge: ${formData.age}\nClass: ${formData.className}`
+    );
+    navigate("/"); // go back to home after submission
+  };
+
+  return (
+    <div className="max-w-md mx-auto mt-10 p-6 border rounded-lg shadow-md">
+      <h2 className="text-2xl font-bold mb-4 text-center">Student Form</h2>
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <div>
+          <label className="block font-semibold">Name:</label>
+          <input
+            type="text"
+            name="name"
+            value={formData.name}
+            onChange={handleChange}
+            className="w-full border p-2 rounded"
+            required
+          />
+        </div>
+
+        <div>
+          <label className="block font-semibold">Age:</label>
+          <input
+            type="number"
+            name="age"
+            value={formData.age}
+            onChange={handleChange}
+            className="w-full border p-2 rounded"
+            required
+          />
+        </div>
+
+        <div>
+          <label className="block font-semibold">Class:</label>
+          <input
+            type="text"
+            name="className"
+            value={formData.className}
+            onChange={handleChange}
+            className="w-full border p-2 rounded"
+            required
+          />
+        </div>
+
+        <button
+          type="submit"
+          className="bg-blue-500 text-white w-full py-2 rounded hover:bg-blue-600"
+        >
+          Submit
+        </button>
+      </form>
+    </div>
+  );
+}
+
+// ================= Main App Component =================
+function App() {
+  return (
+    <Router>
+      <nav className="p-4 bg-gray-200 flex justify-center gap-6">
+        <Link to="/" className="text-gray-800 font-semibold">
+          Home
+        </Link>
+        <Link to="/studentform" className="text-blue-600 font-semibold">
+          Go to Student Form
+        </Link>
+      </nav>
+
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <h1 className="text-center mt-10 text-xl font-semibold">
+              Welcome! Click above to open the Student Form.
+            </h1>
+          }
+        />
+        <Route path="/studentform" element={<StudentForm />} />
+      </Routes>
+    </Router>
+  );
+}
+
+export default App;
